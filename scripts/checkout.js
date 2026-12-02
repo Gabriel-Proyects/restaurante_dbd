@@ -31,6 +31,7 @@ const RULES = {
   coCardNumber: v => (isValidCardNumber(v) ? '' : 'Número de tarjeta no válido. Prueba con 4242 4242 4242 4242.'),
   coCardExp: v => (isValidExpiry(v) ? '' : 'Usa el formato MM/AA con una fecha que no haya vencido.'),
   coCardCvv: v => (isValidCvv(v) ? '' : 'El CVV debe tener 3 o 4 dígitos.'),
+  coPrivacy: (v, el) => (el.checked ? '' : 'Debes aceptar el aviso de privacidad para continuar.'),
   coTerms: (v, el) => (el.checked ? '' : 'Debes aceptar para continuar.')
 };
 
@@ -115,6 +116,31 @@ export class Checkout {
                 ${this.field('coCardCvv', 'CVV', 'password', '123', 'off', '', 'inputmode="numeric" maxlength="4"')}
               </div>
             </fieldset>
+
+            <details class="aviso-details" id="coAviso">
+              <summary>Aviso de privacidad (resumen)</summary>
+              <div class="aviso-body">
+                <p><strong>Responsable:</strong> La Niebla Store, contacto@lanieblastore.com.</p>
+                <p><strong>Datos que recabamos:</strong> nombre, correo, teléfono y dirección de envío. Los datos de la tarjeta de demostración solo se validan en tu navegador y no se guardan ni se envían.</p>
+                <p><strong>Para qué los usamos:</strong> gestionar tu pedido, calcular el envío, generar tu folio de rastreo y acreditar sellos del Pasaporte. Alertas y promociones solo si marcas la casilla opcional.</p>
+                <p><strong>Tus derechos:</strong> acceso, rectificación, cancelación y oposición (ARCO) en <a class="legal-link" href="politicas.html#arco" target="_blank" rel="noopener">politicas.html</a>. Lee el <a class="legal-link" href="politicas.html#aviso-integral" target="_blank" rel="noopener">aviso integral</a>.</p>
+              </div>
+            </details>
+
+            <div class="co-field co-terms">
+              <label class="co-check">
+                <input type="checkbox" id="coPrivacy" name="coPrivacy" aria-describedby="coPrivacy-err">
+                <span>He leído el aviso de privacidad y acepto el tratamiento de mis datos para gestionar este pedido.</span>
+              </label>
+              <span class="co-error" id="coPrivacy-err" aria-live="polite"></span>
+            </div>
+
+            <div class="co-field co-terms">
+              <label class="co-check">
+                <input type="checkbox" id="coMarketing" name="coMarketing">
+                <span>Opcional: quiero recibir alertas de Drops y promociones. Puedo retirar mi consentimiento cuando quiera.</span>
+              </label>
+            </div>
 
             <div class="co-field co-terms">
               <label class="co-check">

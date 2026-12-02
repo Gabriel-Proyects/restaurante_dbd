@@ -284,3 +284,32 @@ body.no-scroll { overflow: hidden; }
   .checkout-card { max-height: 94vh; border-radius: 8px 8px 0 0; }
   .art-icon { width: 76px; height: 76px; }
 }
+
+/* ==========================================================================
+   Avisos de privacidad y enlaces legales (LFPDPPP / LFPC)
+   ========================================================================== */
+.consent-block {
+  grid-column: 1 / -1;
+  margin: 6px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #c14a3e;
+  border-radius: 4px;
+  background: var(--panel-deep);
+}
+.consent-block .aviso-corto { font-size: .78rem; line-height: 1.55; color: #b9c0b2; margin-bottom: 10px; }
+.consent-block .aviso-corto strong { color: var(--ink); }
+.consent-block.has-error { border-color: var(--err); }
+.consent-block .co-error { display: block; min-height: 1em; margin-top: 6px; }
+.legal-link { color: #f2a598; text-decoration: underline; text-underline-offset: 2px; }
+.legal-link:hover { color: #fff; }
+.aviso-details { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel-deep); }
+.aviso-details summary { padding: 9px 12px; cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--ink); }
+.aviso-details .aviso-body { padding: 0 12px 12px; font-size: .76rem; line-height: 1.6; color: #b9c0b2; }
+.aviso-details .aviso-body p { margin: 0 0 6px; }
+.aviso-details .aviso-body strong { color: var(--ink); }
+.co-terms + .co-terms { margin-top: 8px; }
+.footer-legal { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8rem; }
+.footer-legal a { color: #c9cdc2; text-decoration: underline; text-underline-offset: 2px; }
+.footer-legal a:hover { color: #fff; }
+.footer-bottom p { text-align: left; }

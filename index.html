@@ -369,7 +369,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="mysteryPlatform">Plataforma Principal</label>
+                  <label for="mysteryPlatform">Plataforma Principal (opcional)</label>
                   <select id="mysteryPlatform" class="form-control">
                     <option value="pc">PC (Steam / Epic)</option>
                     <option value="playstation">PlayStation 5 / PS4</option>
@@ -382,6 +382,15 @@
                   <label for="mysteryNotes">Personaje Favorito o Sugerencia de Merch</label>
                   <textarea id="mysteryNotes" class="form-control" rows="2" placeholder="Ej. Me encantaría ver una hoodie de Mikaela Reid o un llavero del Nemesis..."></textarea>
                 </div>
+              </div>
+
+              <div class="consent-block" id="mysteryConsentBlock">
+                <p class="aviso-corto"><strong>Aviso de privacidad (corto).</strong> La Niebla Store es la responsable de tus datos personales. Usamos tu nombre o gamertag, correo electrónico, categoría favorita, plataforma y sugerencias para enviarte alertas de Drops y novedades. No los compartimos con terceros. Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) en <a class="legal-link" href="politicas.html#arco">esta página</a> o en contacto@lanieblastore.com. Lee el <a class="legal-link" href="politicas.html#aviso-integral" target="_blank" rel="noopener">aviso integral</a>.</p>
+                <label class="co-check">
+                  <input type="checkbox" id="mysteryConsent" aria-describedby="mysteryConsent-err">
+                  <span>Acepto el tratamiento de mis datos para recibir alertas y novedades.</span>
+                </label>
+                <span class="co-error" id="mysteryConsent-err" aria-live="polite"></span>
               </div>
 
               <button type="submit" class="btn-dbd btn-killer btn-submit-res">
@@ -450,6 +459,12 @@
 
         <div class="footer-bottom">
           <p>© 2026 La Niebla Store · Proyecto escolar sin fines de lucro. Fan store no oficial: no está afiliada, patrocinada ni respaldada por Behaviour Interactive Inc. Dead by Daylight y sus personajes son marcas de sus respectivos dueños.</p>
+          <div class="footer-legal">
+            <a href="politicas.html#aviso-integral">Aviso de privacidad</a>
+            <a href="politicas.html#arco">Derechos ARCO</a>
+            <a href="politicas.html">Políticas y avisos legales</a>
+            <a href="politicas.html#politicas">Pedido simulado: no se realiza ningún cobro</a>
+          </div>
         </div>
       </div>
     </footer>

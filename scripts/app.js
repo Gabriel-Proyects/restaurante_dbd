@@ -761,6 +761,17 @@ class DBDApp {
     // Newsletter / Mystery Box form handling
     const mysteryForm = document.getElementById('mysteryBoxForm');
     if (mysteryForm) {
+      const mysteryConsent = document.getElementById('mysteryConsent');
+      if (mysteryConsent) {
+        mysteryConsent.addEventListener('change', () => {
+          if (!mysteryConsent.checked) return;
+          mysteryConsent.setAttribute('aria-invalid', 'false');
+          const blk = document.getElementById('mysteryConsentBlock');
+          const er = document.getElementById('mysteryConsent-err');
+          if (blk) blk.classList.remove('has-error');
+          if (er) er.textContent = '';
+        });
+      }
       mysteryForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const emailInput = document.getElementById('mysteryEmail');
@@ -789,6 +800,19 @@ class DBDApp {
         }
         emailInput.classList.remove('input-error');
         emailInput.setAttribute('aria-invalid', 'false');
+        const consent = document.getElementById('mysteryConsent');
+        const consentBlock = document.getElementById('mysteryConsentBlock');
+        const consentErr = document.getElementById('mysteryConsent-err');
+        if (consent && !consent.checked) {
+          if (consentBlock) consentBlock.classList.add('has-error');
+          if (consentErr) consentErr.textContent = 'Debes aceptar el aviso de privacidad para suscribirte.';
+          consent.setAttribute('aria-invalid', 'true');
+          consent.focus();
+          this.cart.showToast('Marca la casilla de consentimiento para suscribirte.', 'error');
+          return;
+        }
+        if (consentBlock) consentBlock.classList.remove('has-error');
+        if (consentErr) consentErr.textContent = '';
         this.cart.showToast(`Suscripción simulada registrada para ${email}.`);
         mysteryForm.reset();
       });

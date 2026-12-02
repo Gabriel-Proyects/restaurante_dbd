@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas y Avisos Legales | La Niebla Store</title>
+  <meta name="description" content="Aviso de privacidad (corto, mediano e integral), derechos ARCO y políticas de La Niebla Store conforme a las leyes federales de México.">
+  <meta name="keywords" content="Aviso de privacidad, Derechos ARCO, LFPDPPP, LFPC, políticas La Niebla Store">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/store.css">
+  <link rel="stylesheet" href="styles/legal.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩸</text></svg>">
+</head>
+<body>
+
+  <!-- Ambient Fog & Campfire Embers Simulation Canvas -->
+  <canvas id="fogCanvas"></canvas>
+
+  <div class="app-wrapper">
+
+    <!-- SITE HEADER -->
+    <header class="site-header">
+      <div class="container nav-content">
+        <a href="index.html" class="brand-logo" id="brandLogo">
+          <div class="brand-icon-wrap">
+            <span>🩸</span>
+          </div>
+          <div class="brand-text-block">
+            <span class="brand-title">LA NIEBLA STORE</span>
+            <span class="brand-subtitle">Colecciona · Viste · Sobrevive</span>
+          </div>
+        </a>
+
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="drops.html">Drops & Lealtad</a></li>
+            <li><a href="envios.html">Envíos & Rastreo</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Audio Ambience Toggle -->
+          <button class="btn-audio-toggle" id="audioToggleBtn" title="Activar/Desactivar sonido ambiental de la fogata">
+            <span class="audio-icon">🔇</span>
+            <span class="audio-text">Sonido</span>
+          </button>
+
+          <!-- Skill Check Minigame Trigger -->
+          <button class="btn-skillcheck-header open-skillcheck-trigger" title="Jugar prueba de habilidad para ganar hasta un 20% de descuento">
+            <span>⚙️</span>
+            <span class="btn-text">Skill Check (20% OFF)</span>
+          </button>
+
+          <!-- Cart Toggle -->
+          <button class="btn-cart-toggle" id="cartToggleBtn" aria-label="Ver Carrito de Compras">
+            <span>🛒</span>
+            <span class="cart-label">Carrito</span>
+            <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+          </button>
+
+          <!-- Mobile Toggle -->
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Abrir menú de navegación">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+      <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-header">
+          <div class="brand-logo">
+            <div class="brand-icon-wrap" style="width:34px; height:34px; font-size:16px;">
+              <span>🩸</span>
+            </div>
+            <span class="brand-title" style="font-size:1rem;">LA NIEBLA STORE</span>
+          </div>
+          <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="mobile-nav-links-list">
+          <li><a href="index.html" class="mobile-nav-link"><span>🏠</span> Inicio</a></li>
+          <li><a href="catalogo.html" class="mobile-nav-link"><span>🛍️</span> Catálogo Completo</a></li>
+          <li><a href="drops.html" class="mobile-nav-link"><span>🎁</span> Drops & Lealtad</a></li>
+          <li><a href="envios.html" class="mobile-nav-link"><span>📦</span> Envíos & Rastreo</a></li>
+          <li><a href="nosotros.html" class="mobile-nav-link active"><span>🕯️</span> Manifiesto y Almacén</a></li>
+          <li><a href="#" class="mobile-nav-link open-skillcheck-trigger"><span>⚙️</span> Probar Skill Check (20% OFF)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-hero-section">
+        <div class="container">
+          <div class="page-breadcrumbs">
+            <a href="index.html">Inicio</a>
+            <span class="sep">/</span>
+            <span>Políticas y avisos legales</span>
+          </div>
+          <h1 class="section-title" style="font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 8px;">
+            Políticas y avisos legales
+          </h1>
+          <p class="section-desc" style="max-width: 720px;">
+            Aquí encuentras cómo cuidamos tus datos personales, cómo ejercer tus derechos ARCO y las reglas con las que opera La Niebla Store conforme a las leyes federales de México.
+          </p>
+        </div>
+      </section>
+
+      <div class="legal-wrap">
+        <nav class="legal-nav" aria-label="Secciones de esta página">
+          <a href="#aviso-corto">Aviso corto</a>
+          <a href="#aviso-mediano">Aviso mediano</a>
+          <a href="#aviso-integral">Aviso integral</a>
+          <a href="#arco">Derechos ARCO</a>
+          <a href="#politicas">Políticas de la tienda</a>
+          <a href="#marco-legal">Marco legal</a>
+        </nav>
+
+        <div class="legal-note">
+          <strong>Proyecto escolar.</strong> La Niebla Store es una fan store escolar sin fines de lucro. Los pedidos son simulados: no se realiza ningún cobro y los datos del pedido se guardan solo en tu navegador. Los avisos siguen el modelo (machote) de aviso de privacidad de la autoridad y la Ley Federal de Protección de Datos Personales en Posesión de los Particulares vigente (publicada en el DOF el 20 de marzo de 2025).
+        </div>
+
+        <!-- ===== AVISO CORTO ===== -->
+        <section class="legal-section" id="aviso-corto">
+          <span class="legal-kicker">AVISO 1 DE 3</span>
+          <h2>Aviso de privacidad corto</h2>
+          <p>Se muestra junto al formulario del Boletín del Ente, donde hay poco espacio. Lleva una casilla de consentimiento que debes marcar tú.</p>
+          <div class="legal-card">
+            <h3>Boletín del Ente &amp; Mystery Box</h3>
+            <span class="legal-where">Dónde se muestra: formulario del boletín en <a class="legal-link" href="index.html#boletin">Inicio</a></span>
+            <p><strong>La Niebla Store</strong>, con domicilio en <span class="pending-field">[domicilio del responsable: completar]</span>, usa tu nombre o gamertag, correo electrónico, categoría favorita, plataforma principal y sugerencias para enviarte alertas de Drops y novedades. No compartimos estos datos con terceros. Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (<span class="arco-hl">ARCO</span>) escribiendo a contacto@lanieblastore.com. Consulta el <a class="legal-link" href="#aviso-integral">aviso integral</a>.</p>
+            <p>☐ Acepto el tratamiento de mis datos para recibir alertas y novedades.</p>
+          </div>
+        </section>
+
+        <!-- ===== AVISO MEDIANO ===== -->
+        <section class="legal-section" id="aviso-mediano">
+          <span class="legal-kicker">AVISO 2 DE 3</span>
+          <h2>Aviso de privacidad mediano</h2>
+          <p>Se muestra antes de capturar los datos de un pedido (checkout) y en la sección del Pasaporte de Coleccionista.</p>
+          <div class="legal-card">
+            <h3>Registro y compra</h3>
+            <span class="legal-where">Dónde se muestra: checkout (<a class="legal-link" href="catalogo.html">Catálogo</a> y carrito) y <a class="legal-link" href="drops.html#pasaporte">Pasaporte de Coleccionista</a></span>
+            <p><strong>Responsable:</strong> La Niebla Store, <span class="pending-field">[domicilio del responsable: completar]</span>. Contacto: contacto@lanieblastore.com.</p>
+            <p><strong>Datos que recabamos:</strong> nombre completo, correo electrónico, teléfono, calle y número, colonia, ciudad, estado y código postal. Si eliges pagar con tarjeta de demostración, el nombre, número, vencimiento y CVV solo se validan en tu navegador: no se guardan ni se envían.</p>
+            <p><strong>Para qué los usamos (necesarias):</strong> gestionar tu pedido, calcular el envío, generar tu folio de rastreo y acreditar los sellos del Pasaporte de Coleccionista.</p>
+            <p><strong>Para qué los usamos (opcionales):</strong> enviarte alertas de Drops y promociones. Si no marcas la casilla opcional del checkout, no te las enviaremos.</p>
+            <p><strong>Transferencias:</strong> en una operación real, solo a la paquetería y al procesador de pagos, para cumplir tu pedido.</p>
+            <p><strong>Tus derechos:</strong> puedes ejercer tus derechos <span class="arco-hl">ARCO</span> en contacto@lanieblastore.com o con el <a class="legal-link" href="#arco">formulario de esta página</a>. Aviso integral: <a class="legal-link" href="#aviso-integral">ver aviso integral</a>.</p>
+          </div>
+        </section>
+
+        <!-- ===== AVISO INTEGRAL ===== -->
+        <section class="legal-section" id="aviso-integral">
+          <span class="legal-kicker">AVISO 3 DE 3</span>
+          <h2>Aviso de privacidad integral</h2>
+          <p>Es el documento completo. Los avisos corto y mediano remiten a este texto.</p>
+          <div class="legal-card">
+            <h3>Aviso de privacidad integral – La Niebla Store</h3>
+            <span class="legal-where">Última actualización: 1 de diciembre de 2026</span>
+            <p><strong>I. Identidad y domicilio del responsable.</strong> La Niebla Store (proyecto escolar), <span class="pending-field">[nombre del responsable: completar]</span>, con domicilio en <span class="pending-field">[domicilio del responsable: completar]</span> y correo contacto@lanieblastore.com.</p>
+            <p><strong>II. Datos personales que se recaban.</strong></p>
+            <ul>
+              <li><strong>Boletín del Ente:</strong> nombre o gamertag, correo electrónico, categoría favorita, plataforma principal (opcional) y personaje favorito o sugerencia de merch (opcional).</li>
+              <li><strong>Compra (checkout):</strong> nombre completo, correo electrónico, teléfono de 10 dígitos, calle y número, colonia, ciudad, estado, código postal, método de envío y método de pago.</li>
+              <li><strong>Tarjeta de demostración:</strong> nombre en la tarjeta, número, vencimiento y CVV. Se validan en tu navegador y no se guardan.</li>
+              <li><strong>Notas del pedido:</strong> texto opcional de hasta 120 caracteres sobre un producto.</li>
+            </ul>
+            <p><strong>III. Datos sensibles.</strong> La tienda no solicita datos personales sensibles. Te pedimos no escribirlos en los campos de notas ni de sugerencias.</p>
+            <p><strong>IV. Finalidades.</strong> <em>Necesarias:</em> gestionar pedidos, calcular envíos, emitir folio y comprobante, dar seguimiento al pedido y acreditar sellos de lealtad. <em>Opcionales:</em> enviar alertas de Drops y promociones; puedes negarte marcando o no la casilla correspondiente, sin que esto afecte tu pedido.</p>
+            <p><strong>V. Transferencias.</strong> No vendemos ni compartimos tus datos con terceros. En una operación real se compartirían con la paquetería y con el procesador de pagos solo para cumplir tu pedido.</p>
+            <p><strong>VI. Derechos <span class="arco-hl">ARCO</span>.</strong> Puedes ejercer el <span class="arco-hl">Acceso</span>, la <span class="arco-hl">Rectificación</span>, la <span class="arco-hl">Cancelación</span> y la <span class="arco-hl">Oposición</span> escribiendo a contacto@lanieblastore.com o con el <a class="legal-link" href="#arco">formulario de solicitud</a>. Indica tu nombre, un medio para responderte, un documento que acredite tu identidad y la descripción de los datos. Responderemos dentro de los plazos que fija la ley.</p>
+            <p><strong>VII. Revocación del consentimiento y baja del boletín.</strong> Puedes retirar tu consentimiento o darte de baja del boletín en cualquier momento por el mismo correo.</p>
+            <p><strong>VIII. Medidas de seguridad.</strong> Aplicamos medidas técnicas y administrativas para evitar accesos no autorizados. El sitio se sirve por HTTPS.</p>
+            <p><strong>IX. Almacenamiento en tu navegador.</strong> El carrito (<code>dbd_cart_items</code>), el descuento activo (<code>dbd_cart_discount</code>) y los últimos 20 pedidos (<code>dbd_orders</code>, con nombre, correo, ciudad, estado y código postal) se guardan en tu propio navegador (localStorage) y no se envían a ningún servidor. Puedes borrarlos desde la configuración de tu navegador. El sitio no usa cookies. Las fuentes tipográficas se cargan desde Google Fonts, por lo que Google puede recibir tu dirección IP.</p>
+            <p><strong>X. Cambios al aviso.</strong> Cualquier cambio se publicará en esta página con su fecha de actualización.</p>
+          </div>
+        </section>
+
+        <!-- ===== DERECHOS ARCO ===== -->
+        <section class="legal-section" id="arco">
+          <span class="legal-kicker">TUS DERECHOS</span>
+          <h2>Derechos <span class="arco-hl">ARCO</span></h2>
+          <p>Como titular de tus datos puedes ejercer en cualquier momento los siguientes derechos:</p>
+          <div class="arco-grid">
+            <div class="arco-item"><h4>Acceso</h4><p>Conocer qué datos tiene la tienda sobre ti y cómo los usa.</p></div>
+            <div class="arco-item"><h4>Rectificación</h4><p>Corregir datos inexactos o incompletos.</p></div>
+            <div class="arco-item"><h4>Cancelación</h4><p>Pedir que se eliminen tus datos cuando ya no se necesiten.</p></div>
+            <div class="arco-item"><h4>Oposición</h4><p>Negarte a que tus datos se usen para fines como las alertas del boletín.</p></div>
+          </div>
+          <div class="legal-card">
+            <h3>Solicitud de derechos ARCO</h3>
+            <span class="legal-where">Este formulario prepara un correo para contacto@lanieblastore.com. No guardamos lo que escribes aquí: la solicitud se envía hasta que tú mandes el correo.</span>
+            <form id="arcoForm" class="arco-form" novalidate>
+              <div>
+                <label for="arcoName">Nombre completo *</label>
+                <input type="text" id="arcoName" class="form-control" maxlength="60" autocomplete="name" aria-describedby="arcoName-err">
+                <span class="co-error" id="arcoName-err" aria-live="polite"></span>
+              </div>
+              <div>
+                <label for="arcoEmail">Correo para responderte *</label>
+                <input type="email" id="arcoEmail" class="form-control" maxlength="80" autocomplete="email" aria-describedby="arcoEmail-err">
+                <span class="co-error" id="arcoEmail-err" aria-live="polite"></span>
+              </div>
+              <div class="full">
+                <label for="arcoRight">Derecho que deseas ejercer *</label>
+                <select id="arcoRight" class="form-control">
+                  <option value="Acceso">Acceso</option>
+                  <option value="Rectificación">Rectificación</option>
+                  <option value="Cancelación">Cancelación</option>
+                  <option value="Oposición">Oposición</option>
+                  <option value="Revocación del consentimiento / baja del boletín">Revocación del consentimiento / baja del boletín</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="arcoDesc">Descripción de los datos y de lo que solicitas *</label>
+                <textarea id="arcoDesc" class="form-control" rows="3" maxlength="500" aria-describedby="arcoDesc-err"></textarea>
+                <span class="co-error" id="arcoDesc-err" aria-live="polite"></span>
+              </div>
+              <p class="legal-lead full" style="margin:0;font-size:.8rem;">Recuerda adjuntar en tu correo un documento que acredite tu identidad.</p>
+              <div class="full"><button type="submit" class="btn-dbd btn-killer"><span>✉️</span> <span class="btn-text">Preparar mi solicitud ARCO</span></button></div>
+              <p class="arco-status" id="arcoStatus" role="status" hidden></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== POLÍTICAS ===== -->
+        <section class="legal-section" id="politicas">
+          <span class="legal-kicker">POLÍTICAS DE LA TIENDA</span>
+          <h2>Políticas de operación</h2>
+          <p>Estas políticas adaptan las leyes federales de México a lo que hace La Niebla Store: catálogo, promociones, envíos, snacks, datos personales, marca fan-made y equipo de trabajo.</p>
+
+          <h3 class="legal-law">Comercio electrónico y protección al consumidor (LFPC)</h3>
+          <div class="legal-card">
+            <h3>POL-01 · Transparencia en precios, catálogo y disponibilidad</h3>
+            <span class="legal-where">Ley Federal de Protección al Consumidor, Art. 76 Bis</span>
+            <p>Todos los artículos de las 6 categorías muestran su precio final en pesos mexicanos (MXN) con impuestos incluidos, junto con especificaciones, medidas y disponibilidad, antes de confirmar el pedido en el carrito.</p>
+            <span class="legal-check">✔ En el sitio: el catálogo y el carrito muestran precios en MXN y el checkout indica que incluyen IVA.</span>
+          </div>
+          <div class="legal-card">
+            <h3>POL-02 · Reglas claras en promociones, Drops y Skill Check</h3>
+            <span class="legal-where">Ley Federal de Protección al Consumidor, Arts. 46–50</span>
+            <p>Las promociones indican vigencia, restricciones y acumulabilidad para evitar publicidad engañosa:</p>
+            <ul>
+              <li><strong>Skill Check:</strong> descuento de hasta 20 %.</li>
+              <li><strong>Cupones:</strong> HEX:RUIN20 (20 %), BLOODHUNT (15 %) y DEADHARD (10 %).</li>
+              <li><strong>Acumulación:</strong> los descuentos no se suman; se conserva el mayor, con un máximo de 25 %.</li>
+              <li><strong>Boletín:</strong> cupón de bienvenida de 10 % y 50,000 BP.</li>
+              <li><strong>Pasaporte de Coleccionista:</strong> Pin Dorado Hex Perk y 25 % de descuento en la 5.ª compra.</li>
+              <li><strong>Drops semanales:</strong> los lanzamientos de los viernes son de unidades limitadas.</li>
+            </ul>
+            <span class="legal-check">✔ En el sitio: el carrito conserva solo el descuento mayor y lo limita al 25 %.</span>
+          </div>
+          <div class="legal-card">
+            <h3>POL-03 · Garantía de satisfacción, devoluciones y logística</h3>
+            <span class="legal-where">Ley Federal de Protección al Consumidor, Arts. 77–84</span>
+            <p>Se respeta la garantía de satisfacción de 30 días. Si hay defectos de fabricación, daños en tránsito o incumplimiento del despacho estimado de 24 a 48 horas, tienes derecho a la reposición del artículo o al reembolso íntegro sin penalización.</p>
+            <span class="legal-check">✔ En el sitio: la garantía de 30 días aparece en el pie de página y en <a class="legal-link" href="envios.html">Envíos &amp; Rastreo</a>.</span>
+          </div>
+          <div class="legal-card">
+            <h3>POL-04 · Carácter simulado del proyecto escolar</h3>
+            <span class="legal-where">Ley Federal de Protección al Consumidor, Art. 32</span>
+            <p>Mientras el sitio opere como proyecto académico sin fines de lucro, el aviso de pedido simulado permanece visible en el checkout y en el pie de página: no se procesan cargos financieros reales.</p>
+            <span class="legal-check">✔ En el sitio: aviso en el checkout, en la confirmación del pedido y en el pie de página.</span>
+          </div>
+
+          <h3 class="legal-law">Protección de datos personales (LFPDPPP)</h3>
+          <div class="legal-card">
+            <h3>POL-05 · Aviso de privacidad y consentimiento expreso</h3>
+            <span class="legal-where">Ley Federal de Protección de Datos Personales en Posesión de los Particulares</span>
+            <p>Antes de recabar tus datos ponemos a tu disposición el aviso de privacidad y te pedimos tu consentimiento expreso con casillas que debes marcar tú. Los datos se usan para gestionar órdenes, acreditar sellos del Pasaporte de Coleccionista y, solo si lo aceptas, enviar alertas de Drops.</p>
+            <span class="legal-check">✔ En el sitio: aviso corto y casilla en el boletín; aviso mediano y casilla en el checkout; aviso integral en esta página.</span>
+          </div>
+          <div class="legal-card">
+            <h3>POL-06 · Ejercicio de derechos <span class="arco-hl">ARCO</span> y seguridad de la información</h3>
+            <span class="legal-where">Ley Federal de Protección de Datos Personales en Posesión de los Particulares</span>
+            <p>Puedes solicitar en cualquier momento el <span class="arco-hl">Acceso</span>, <span class="arco-hl">Rectificación</span>, <span class="arco-hl">Cancelación</span> u <span class="arco-hl">Oposición</span> sobre tus datos, o darte de baja del boletín, escribiendo a contacto@lanieblastore.com. La tienda aplica medidas técnicas y administrativas contra accesos no autorizados.</p>
+            <span class="legal-check">✔ En el sitio: <a class="legal-link" href="#arco">formulario de solicitud ARCO</a> y enlace en el pie de página.</span>
+          </div>
+
+          <h3 class="legal-law">Salud y etiquetado de snacks (Ley General de Salud y NOM-051)</h3>
+          <div class="legal-card">
+            <h3>POL-07 · Etiquetado comercial y nutrimental</h3>
+            <span class="legal-where">Ley General de Salud y NOM-051-SCFI/SSA1 · Aplica a «Snacks &amp; Dulces»</span>
+            <p>Todo producto alimenticio o bebida energética debe contar con declaración de ingredientes, fecha de caducidad, lote, contenido neto, advertencia de alérgenos y sellos de advertencia nutrimental (exceso de azúcares, calorías o cafeína/taurina no recomendable en menores).</p>
+            <span class="legal-check">✔ En el sitio: aviso visible en el <a class="legal-link" href="catalogo.html?cat=snacks">catálogo de snacks</a>.</span>
+          </div>
+
+          <h3 class="legal-law">Propiedad intelectual (LFPI y LFDA)</h3>
+          <div class="legal-card">
+            <h3>POL-08 · Deslinde de titularidad y uso no oficial</h3>
+            <span class="legal-where">Ley Federal de Protección a la Propiedad Industrial, Art. 213 · Ley Federal del Derecho de Autor, Art. 148</span>
+            <p>La Niebla Store es una fan store escolar independiente y no oficial. Dead by Daylight, sus personajes y elementos gráficos pertenecen a Behaviour Interactive Inc. No existe suplantación de identidad corporativa ni comercialización oficial.</p>
+            <span class="legal-check">✔ En el sitio: deslinde en el pie de página de todas las páginas.</span>
+          </div>
+
+          <h3 class="legal-law">Equipo de trabajo (Ley Federal del Trabajo)</h3>
+          <div class="legal-card">
+            <h3>POL-09 · Condiciones dignas, jornada y prestaciones de ley</h3>
+            <span class="legal-where">Ley Federal del Trabajo, Arts. 58–87</span>
+            <p>Todo colaborador del almacén o del soporte digital contará con contrato por escrito, jornada máxima legal de 8 horas diurnas, descanso semanal pagado, aguinaldo mínimo de 15 días, vacaciones pagadas (mínimo 12 días el primer año) y prima vacacional del 25 %.</p>
+          </div>
+          <div class="legal-card">
+            <h3>POL-10 · Seguridad e higiene en almacén y empaque</h3>
+            <span class="legal-where">Ley Federal del Trabajo, Art. 132 fracc. XVI · NOM-030-STPS</span>
+            <p>En la preparación de paquetes se proporciona equipo de protección básico, ventilación adecuada e insumos ergonómicos para prevenir accidentes de trabajo.</p>
+          </div>
+        </section>
+
+        <!-- ===== MARCO LEGAL ===== -->
+        <section class="legal-section" id="marco-legal">
+          <span class="legal-kicker">MARCO LEGAL</span>
+          <h2>Función del sitio frente a la ley federal</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead><tr><th>Módulo en la página web</th><th>Ley federal aplicable</th><th>Política clave</th></tr></thead>
+              <tbody>
+                <tr><td>Catálogo y carrito en MXN</td><td>Ley Federal de Protección al Consumidor (Art. 76 Bis)</td><td>Precios finales visibles y aviso de simulación escolar.</td></tr>
+                <tr><td>Skill Check, cupones y Drops</td><td>Ley Federal de Protección al Consumidor (Arts. 46–50)</td><td>Vigencia, límites y acumulación transparentes.</td></tr>
+                <tr><td>Snacks &amp; Dulces</td><td>Ley General de Salud y NOM-051-SCFI/SSA1</td><td>Ingredientes, caducidad y sellos de advertencia.</td></tr>
+                <tr><td>Boletín, checkout y Pasaporte</td><td>Ley Federal de Protección de Datos Personales (LFPDPPP)</td><td>Aviso de privacidad previo y canal para ejercer derechos ARCO.</td></tr>
+                <tr><td>Temática de Dead by Daylight</td><td>Ley Federal de Protección a la Propiedad Industrial y LFDA</td><td>Deslinde de marca no oficial.</td></tr>
+                <tr><td>Almacén, empaque y soporte</td><td>Ley Federal del Trabajo y NOM-030-STPS</td><td>Jornada legal, prestaciones y seguridad.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="legal-updated">Última actualización: 1 de diciembre de 2026 · Contacto: contacto@lanieblastore.com</p>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <div class="brand-icon-wrap">
+                <span>🩸</span>
+              </div>
+              <div>
+                <span class="brand-title">LA NIEBLA STORE</span>
+                <span class="brand-subtitle">Colecciona · Viste · Sobrevive</span>
+              </div>
+            </div>
+            <p>
+              Fan store escolar (no oficial) de merchandising inspirado en Dead by Daylight. Ropa, snacks, llaveros, peluches, figuras y réplicas de coleccionista.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Páginas</h4>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="catalogo.html">Catálogo Completo</a></li>
+              <li><a href="drops.html">Drops Semanales</a></li>
+              <li><a href="envios.html">Envíos & Rastreo</a></li>
+              <li><a href="nosotros.html">Manifiesto & Almacén</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Categorías</h4>
+            <ul>
+              <li><a href="catalogo.html?cat=snacks">Snacks & Dulces</a></li>
+              <li><a href="catalogo.html?cat=ropa">Ropa & Streetwear</a></li>
+              <li><a href="catalogo.html?cat=llaveros">Llaveros & Pins</a></li>
+              <li><a href="catalogo.html?cat=peluches">Peluches & Figuras</a></li>
+              <li><a href="catalogo.html?cat=coleccion">Colección & Réplicas</a></li>
+              <li><a href="catalogo.html?cat=posters">Posters & Decoración</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Servicio al Cliente</h4>
+            <ul>
+              <li>Envíos a todo México & LATAM</li>
+              <li>Despachos de Lun a Vie</li>
+              <li>Garantía de satisfacción 30 días</li>
+              <li>Soporte: contacto@lanieblastore.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 La Niebla Store · Proyecto escolar sin fines de lucro. Fan store no oficial: no está afiliada, patrocinada ni respaldada por Behaviour Interactive Inc. Dead by Daylight y sus personajes son marcas de sus respectivos dueños.</p>
+          <div class="footer-legal">
+            <a href="politicas.html#aviso-integral">Aviso de privacidad</a>
+            <a href="politicas.html#arco">Derechos ARCO</a>
+            <a href="politicas.html">Políticas y avisos legales</a>
+            <a href="politicas.html#politicas">Pedido simulado: no se realiza ningún cobro</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Cart Drawer, Skill Check & Modals -->
+  <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">
+        <span>🛒</span> Tu Carrito de Botín (<span id="cartItemsCount">0 artículos</span>)
+      </h3>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div class="cart-items-container" id="cartItemsList"></div>
+    <div class="cart-empty-state" id="cartEmptyState">
+      <span class="cart-empty-icon">🎒</span>
+      <h4>Tu carrito está vacío</h4>
+      <p>Explora el catálogo y añade snacks, ropa o coleccionables a tu orden.</p>
+      <a href="catalogo.html" class="btn-dbd btn-ghost" onclick="window.dbdApp.cart.closeDrawer()">
+        <span>🔍</span> Ver Catálogo
+      </a>
+    </div>
+    <div class="cart-drawer-footer" id="cartFooter" style="display: none;">
+      <div class="coupon-section">
+        <input type="text" id="cartCouponInput" class="coupon-input" placeholder="Código de descuento (ej. HEX:RUIN20)" autocomplete="off">
+        <button class="btn-coupon" id="cartApplyCouponBtn">Aplicar</button>
+      </div>
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Equivalente en Bloodpoints:</span>
+          <span id="cartSubtotalBP">0 BP</span>
+        </div>
+        <div class="summary-row" id="cartDiscountRow" style="display: none; color: #ff9100;">
+          <span>Descuento de la Niebla:</span>
+          <span id="cartDiscountAmount">-0%</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total a Pagar:</span>
+          <span id="cartTotalMoney">$0.00 MXN</span>
+        </div>
+      </div>
+      <button class="btn-dbd btn-killer btn-checkout" id="cartCheckoutBtn">
+        <span>🔥</span>
+        <span class="btn-text">Proceder al Pago / Ordenar</span>
+      </button>
+    </div>
+  </aside>
+
+  <div id="skillCheckContainer"></div>
+
+  <div class="modal-backdrop" id="orderConfirmationModal">
+    <div class="modal-card" style="max-width: 520px; text-align: center; padding: 30px;">
+      <button class="modal-close" id="orderConfirmationClose">&times;</button>
+      <span style="font-size: 3.5rem; display: block; margin-bottom: 12px;">🩸</span>
+      <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 6px;">¡Orden Recibida en la Niebla!</h3>
+      <p style="color: #8e9aaf; font-size: 0.9rem; margin-bottom: 20px;">Pedido simulado registrado (proyecto escolar: no se realizó ningún cobro). Guarda tu código para consultarlo en Envíos &amp; Rastreo.</p>
+      <div class="res-ticket">
+        <div class="res-ticket-header">
+          <span>CÓDIGO DE RASTREO: <strong id="receiptOrderCode">DBD-MERCH-000000</strong></span>
+        </div>
+        <div id="receiptItemsList" style="margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #c9d1d9;"></div>
+        <div style="border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 10px; display: flex; justify-content: space-between; font-weight: 700; color: #ff4d6d;">
+          <span>Bloodpoints Acumulados:</span>
+          <span id="receiptTotalBP">0 BP</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; color: #fff; margin-top: 4px;">
+          <span>Total de la Orden:</span>
+          <span id="receiptTotalMoney">$0.00 MXN</span>
+        </div>
+      </div>
+      <button class="btn-dbd btn-survivor" style="width: 100%;" onclick="document.getElementById('orderConfirmationModal').classList.remove('active')">
+        <span>✅</span> ¡Excelente, a esperar el botín!
+      </button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App (ES Modules) -->
+  <script type="module" src="scripts/app.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('arcoForm');
+      if (!form) return;
+      var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()); };
+      var setErr = function (id, msg) {
+        var el = document.getElementById(id), err = document.getElementById(id + '-err');
+        if (err) err.textContent = msg;
+        if (el) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        return !msg;
+      };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('arcoName').value.trim();
+        var email = document.getElementById('arcoEmail').value.trim();
+        var right = document.getElementById('arcoRight').value;
+        var desc = document.getElementById('arcoDesc').value.trim();
+        var ok = setErr('arcoName', name.length >= 3 ? '' : 'Escribe tu nombre completo.');
+        ok = setErr('arcoEmail', emailOk(email) ? '' : 'Escribe un correo válido.') && ok;
+        ok = setErr('arcoDesc', desc.length >= 10 ? '' : 'Describe tu solicitud (mínimo 10 caracteres).') && ok;
+        var status = document.getElementById('arcoStatus');
+        if (!ok) { status.hidden = true; return; }
+        var subject = 'Solicitud ARCO: ' + right;
+        var bodyText = 'Nombre: ' + name + '\nCorreo de respuesta: ' + email + '\nDerecho que ejerzo: ' + right + '\n\nDescripción:\n' + desc + '\n\n(Adjunto documento que acredita mi identidad.)';
+        status.textContent = 'Tu solicitud está lista. Se abrirá tu programa de correo; envíala a contacto@lanieblastore.com para que la recibamos.';
+        status.hidden = false;
+        window.location.href = 'mailto:contacto@lanieblastore.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+      });
+    })();
+  </script>
+
+
+</body>
+</html>
